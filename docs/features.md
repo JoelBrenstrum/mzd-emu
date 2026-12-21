@@ -209,17 +209,18 @@ With `"emulatorControls": false` in [`runtime.json`](../server/config/runtime.js
 
 ## Display panel
 
-The head unit always renders 800 x 480 pixels, but no panel shows those pixels square: each one stretches the picture to its own width.
+The head unit always renders 800 x 480 pixels, but no panel shows those pixels square.
+The factory panels have 800 x 480 pixels that are wider than tall.
+The aftermarket widescreen panels have 1920 x 720 pixels and scale the picture up to fill them.
 The **Display** choice under the screen shows the picture the way a panel draws it, so the proportions of artwork can be judged as in the car.
 
-| Choice                 | Visible area | Shown as   | Stretch |
-| ---------------------- | ------------ | ---------- | ------- |
-| Square pixels          |              | 800 x 480  | 1.00    |
-| Factory 7-inch         | 154 x 85 mm  | 870 x 480  | 1.09    |
-| Factory 8-inch         | 177 x 100 mm | 850 x 480  | 1.06    |
-| Aftermarket 10.25-inch | 244 x 92 mm  | 1273 x 480 | 1.59    |
-| Aftermarket 12.3-inch  | 297 x 113 mm | 1262 x 480 | 1.58    |
+| Choice                        | Panel                     | Shown as   | Stretch (width to height) |
+| ----------------------------- | ------------------------- | ---------- | ------------------------- |
+| Square pixels                 |                           | 800 x 480  | 1.00                      |
+| Factory 7-inch                | 154 x 85 mm visible area  | 870 x 480  | 1.09                      |
+| Factory 8-inch                | 177 x 100 mm visible area | 850 x 480  | 1.06                      |
+| Aftermarket 10.25 / 12.3-inch | 1920 x 720 pixels         | 1920 x 720 | 1.60                      |
 
-The GUI still runs at 800 x 480; only the frame is drawn wider, so text and icons look as stretched as on the panel.
-The panel sizes are approximate.
+The GUI still runs at 800 x 480, as it does behind every one of these panels; only the frame is drawn larger, so text and icons look as stretched as on the panel.
+The factory panel sizes are approximate.
 The choice is kept in the browser and does not apply to the GUI-only page.

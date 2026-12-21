@@ -133,16 +133,18 @@ describe('host.js display panel', () => {
         const { elements } = loadHost('factory-8');
         assert.equal(elements['display-panel'].value, 'factory-8');
         assert.equal(elements['screen-box'].style.width, '850px');
-        assert.equal(elements.gui.style.transform, 'scaleX(1.0625)');
+        assert.equal(elements['screen-box'].style.height, '480px');
+        assert.equal(elements.gui.style.transform, 'scale(1.0625, 1)');
     });
 
     it('applies and saves a new choice', () => {
         const { elements, listeners, stored } = loadHost('factory-8');
-        elements['display-panel'].value = 'aftermarket-10';
+        elements['display-panel'].value = 'aftermarket-wide';
         listeners['display-panel:change']();
-        assert.equal(elements['screen-box'].style.width, '1273px');
-        assert.equal(elements.gui.style.transform, 'scaleX(1.59125)');
-        assert.equal(stored['mzd-emu-display-panel'], 'aftermarket-10');
+        assert.equal(elements['screen-box'].style.width, '1920px');
+        assert.equal(elements['screen-box'].style.height, '720px');
+        assert.equal(elements.gui.style.transform, 'scale(2.4, 1.5)');
+        assert.equal(stored['mzd-emu-display-panel'], 'aftermarket-wide');
         elements['display-panel'].value = 'square';
         listeners['display-panel:change']();
         assert.equal(elements.gui.style.transform, '');

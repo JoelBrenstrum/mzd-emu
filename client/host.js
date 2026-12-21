@@ -78,9 +78,12 @@
             }
         }
         function showPanel(id) {
-            var stretch = panels.stretch(id);
-            screenBox.style.width = panels.shownWidth(id) + 'px';
-            gui.style.transform = stretch === 1 ? '' : 'scaleX(' + stretch + ')';
+            var size = panels.shownSize(id);
+            var scale = panels.scale(id);
+            screenBox.style.width = size.width + 'px';
+            screenBox.style.height = size.height + 'px';
+            gui.style.transform =
+                scale.x === 1 && scale.y === 1 ? '' : 'scale(' + scale.x + ', ' + scale.y + ')';
         }
         if (panels && screenBox && displayPanel) {
             panels.PANELS.forEach(function (entry) {
