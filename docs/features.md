@@ -16,6 +16,7 @@ Everything that has no hardware behind it (tuner, disc drive, USB sticks) uses m
 | [Settings](#user-settings-and-emulator-state)                      | most Settings tabs, saved between runs         |
 | [Vehicle configuration](vehicle-configuration.md)                  | a profile decides what the car reports         |
 | [Emulator controls](#emulator-controls)                            | a panel beside the screen for what is hardware |
+| [Display panel](#display-panel)                                    | the picture as wide as a real panel draws it   |
 
 Not emulated: navigation, phone calls, CarPlay and Android Auto sessions, Pandora, HD radio, DVD video,
 voice control, the camera, Apple devices.
@@ -205,3 +206,20 @@ It talks to the server through a separate control socket and never touches the G
 
 The temperature limits are the emulator's own: the firmware's display-warning trigger is not in the dump.
 With `"emulatorControls": false` in [`runtime.json`](../server/config/runtime.json) the control socket is not opened and the panel says it is not connected.
+
+## Display panel
+
+The head unit always renders 800 x 480 pixels, but no panel shows those pixels square: each one stretches the picture to its own width.
+The **Display** choice under the screen shows the picture the way a panel draws it, so the proportions of artwork can be judged as in the car.
+
+| Choice                 | Visible area | Shown as   | Stretch |
+| ---------------------- | ------------ | ---------- | ------- |
+| Square pixels          |              | 800 x 480  | 1.00    |
+| Factory 7-inch         | 154 x 85 mm  | 870 x 480  | 1.09    |
+| Factory 8-inch         | 177 x 100 mm | 850 x 480  | 1.06    |
+| Aftermarket 10.25-inch | 244 x 92 mm  | 1273 x 480 | 1.59    |
+| Aftermarket 12.3-inch  | 297 x 113 mm | 1262 x 480 | 1.58    |
+
+The GUI still runs at 800 x 480; only the frame is drawn wider, so text and icons look as stretched as on the panel.
+The panel sizes are approximate.
+The choice is kept in the browser and does not apply to the GUI-only page.

@@ -57,6 +57,7 @@ The console prints the address of the host page and opens <http://localhost:8080
 
 The page shows the head unit screen with the emulator controls panel beside it.
 Click the screen (or press Escape in the panel) to give the keyboard back to the GUI.
+The **Display** choice under the screen stretches the picture like a factory 7-inch or 8-inch panel or an aftermarket widescreen one does; see [display panel](docs/features.md#display-panel).
 
 <http://localhost:8080/jci/gui/index.html> serves the firmware GUI alone, without panel and device frame. It is meant for debugging.
 
