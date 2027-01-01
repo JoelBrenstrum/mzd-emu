@@ -132,4 +132,6 @@ Corporation, Visteon, or any of their subsidiaries or affiliates. "Mazda",
 descriptively, to identify the hardware/software this project is compatible
 with — no trademark rights are claimed.
 
-T
+This repository does not contain or distribute any Mazda/JCI-IHU firmware.
+Use this project at your own risk; it is provided "as is", without warranty
+of any kind, under the [MIT License](LICENSE).
